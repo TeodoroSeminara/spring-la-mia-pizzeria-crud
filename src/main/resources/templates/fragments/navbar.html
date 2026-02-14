@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+</head>
+<body>
+<nav th:fragment="navbar(hasSearch)" class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+        <a th:href="@{/pizza}" class="navbar-brand">Lista Pizze</a>
+        <form th:if="${hasSearch}" th:action="@{/pizza/search}" class="d-flex" role="search">
+            <input name="search" class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+            <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+    </div>
+</nav>
+</body>
+</html>

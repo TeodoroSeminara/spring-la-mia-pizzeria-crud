@@ -1,0 +1,28 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head :: headTags}"></th:block>
+    <title>Pizzeria Ristorante</title>
+</head>
+<body>
+
+<th:block th:replace="~{fragments/navbar :: navbar(true)}"></th:block>
+<div class="container my-4">
+    <div class="row row-cols-lg-2 g-4">
+        <div th:each="pizza : ${pizze}" class="col">
+            <div th:object="${pizza}" class="card h-100">
+                <img th:src="*{photo}" alt="*{name}" class="card-img-top object-fit-cover"
+                     style="height: 250px;">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">[[*{name}]]</h5>
+                    <p class="card-text">Prezzo: [[*{price}]]€</p>
+                    <a th:href="@{/pizza/{id}(id=${pizza.id})}" class="btn btn-primary mt-auto">Ingredienti</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <p th:if="${pizze.isEmpty()}" class="text-center">Non ci sono pizze nel menù</p>
+</div>
+
+</body>
+</html>

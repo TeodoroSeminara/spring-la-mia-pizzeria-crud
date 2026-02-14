@@ -1,0 +1,78 @@
+package org.lessons.java.springlamiapizzeriacrud.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+@Entity
+@Table(name = "pizzas")
+public class Pizza {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    @NotBlank(message = "Il nome non può essere vuoto o null")
+    @Column(nullable = false)
+    private String name;
+
+    @Lob
+    private String description;
+
+    @NotBlank(message = "Il link della foto non può essere vuoto o null")
+    private String photo;
+
+    @NotNull(message = "Il prezzo non può essere vuoto")
+    @Positive(message = "Il prezzo deve essere maggiore di zero")
+    @Column(nullable = false)
+    private Double price;
+
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(String photo) {
+        this.photo = photo;
+    }
+
+    public Double getPrice() {
+        return price;
+    }
+
+    public void setPrice(Double price) {
+        this.price = price;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s, ingredienti: %s", this.name, this.description);
+    }
+}
+
+
