@@ -22,7 +22,6 @@ public class PizzaController {
     public String index(Model model) {
 
         List<Pizza> pizzas = pizzaRepository.findAll();
-
         model.addAttribute("pizze", pizzas);
         return "pizzas/index";
     }
